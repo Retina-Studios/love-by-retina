@@ -5921,6 +5921,7 @@ Section Title
 }
 .couple-block-three .inner-box .content-box {
   position: relative;
+  container-type: inline-size;
   text-align: right;
 }
 @media (max-width: 767.98px) {
@@ -5943,9 +5944,11 @@ Section Title
 .couple-block-three .inner-box .content-box .name {
   position: relative;
   color: var(--theme-color-dark);
-  font-family: var(--script-font);
+  font-family: Georgia, "Times New Roman", serif;
   font-weight: 400;
-  font-size: 48px;
+  font-size: 22px;
+  font-size: min(32px, 9.8cqi);
+  white-space: nowrap;
   margin-bottom: 20px;
 }
 @media (max-width: 767.98px) {
@@ -5957,8 +5960,12 @@ Section Title
   position: relative;
   font-family: var(--text-font);
   font-weight: 400;
-  font-size: 16px;
-  line-height: 28px;
+  font-size: 15px;
+  word-break: normal;
+  overflow-wrap: normal;
+  hyphens: none;
+  text-wrap: balance;
+  line-height: 25px;
   margin-bottom: 0;
 }
 @media (max-width: 1399.98px) {
