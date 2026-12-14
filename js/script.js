@@ -274,7 +274,9 @@ var THEMEMASCOT = {};
 			nav: true,
 			items: 1,
 			smartSpeed: 700,
-			autoplay: 5000,
+			autoplay: true,
+			autoplayTimeout: 18000,
+			autoplayHoverPause: true,
 			navText: ['<span>Prev</span>', '<span>Next</span>'],
 		});
 	}

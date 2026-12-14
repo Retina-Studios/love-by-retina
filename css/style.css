@@ -10076,9 +10076,9 @@ Section Title
 }
 .testimonial-block-three .inner-box .content-box .text {
   position: relative;
-  color: #777;
-  font-size: 22px;
-  line-height: 40px;
+  color: #53596a;
+  font-size: 18px;
+  line-height: 1.55;
   margin-bottom: 25px;
 }
 @media (max-width: 575.98px) {
@@ -18305,4 +18305,8 @@ Sidebar
   .wedding-packages table {
     font-size: clamp(11px, 3.2vw, 14px);
   }
+}
+
+.testimonial-section-three .sec-title h2:lang(el) {
+  text-transform: none;
 }
