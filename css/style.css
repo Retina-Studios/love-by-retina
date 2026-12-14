@@ -5367,88 +5367,43 @@ Section Title
 /*** 
 
 ====================================================================
-    Countdown section Four
+    Studio invitation
 ====================================================================
 
 ***/
-.countdown-section-four {
-  position: relative;
-  padding: 120px 0 120px;
-}
-.countdown-section-four .content-box .inner-box {
-  position: relative;
-  margin-bottom: 25px;
+.studio-invitation {
+  padding: 0 20px clamp(72px, 9vw, 120px);
   text-align: center;
 }
-.countdown-section-four .content-box .inner-box .date {
-  color: var(--theme-color-dark);
-  font-size: 50px;
-  line-height: 1em;
-  font-weight: 400;
-  margin-bottom: 15px;
+.studio-invitation h2 {
+  color: #1b2640;
+  font: 400 clamp(34px, 5vw, 50px)/1.2 Georgia, serif;
+  margin-bottom: 18px;
 }
-.countdown-section-four .content-box .inner-box .address {
-  color: var(--theme-color-dark);
-  font-size: 24px;
-  line-height: 1.3em;
-  font-family: var(--title-font);
-  font-weight: 400;
+.studio-invitation p {
+  max-width: 640px;
+  margin: 0 auto 28px;
+  color: #454d60;
+  font-size: clamp(16px, 2vw, 18px);
+  line-height: 1.7;
+  text-wrap: balance;
 }
-.countdown-section-four .time-counter {
-  position: relative;
+.studio-invitation a {
+  display: inline-block;
+  padding: 14px 28px;
+  background: #1b2640;
+  color: #fffaf0;
+  font-weight: 600;
+  border: 1px solid #1b2640;
 }
-.countdown-section-four .time-counter .time-countdown-two {
-  display: -webkit-box;
-  display: -ms-flexbox;
-  display: flex;
-  -webkit-box-pack: center;
-      -ms-flex-pack: center;
-          justify-content: center;
-  -ms-flex-wrap: wrap;
-      flex-wrap: wrap;
-  gap: 30px;
-}
-.countdown-section-four .time-counter .time-countdown-two .counter-column {
-  position: relative;
-  background-color: #f7f7f7;
-  width: 190px;
-  height: 190px;
-  border-radius: 50%;
-  display: -webkit-box;
-  display: -ms-flexbox;
-  display: flex;
-  -webkit-box-align: center;
-      -ms-flex-align: center;
-          align-items: center;
-  -webkit-box-orient: vertical;
-  -webkit-box-direction: normal;
-      -ms-flex-direction: column;
-          flex-direction: column;
-  -webkit-box-pack: center;
-      -ms-flex-pack: center;
-          justify-content: center;
-}
-.countdown-section-four .time-counter .time-countdown-two .counter-column .count {
-  position: relative;
-  color: var(--theme-color-dark);
-  font-family: var(--title-font);
-  font-size: 70px;
-  font-weight: 400;
-  line-height: 1em;
-  display: block;
-  text-align: center;
-  margin-bottom: 15px;
-}
-.countdown-section-four .time-counter .time-countdown-two .counter-column sub {
-  position: relative;
-  margin-bottom: 7px;
-  font-family: var(--title-font);
-  font-weight: 400;
-  font-size: 18px;
-  color: var(--theme-color-dark);
+.studio-invitation a:hover,
+.studio-invitation a:focus-visible {
+  background: #fffaf0;
+  color: #1b2640;
+  border-color: #b28b49;
 }
 
-/*** 
+/***
 
 ====================================================================
     Couple Section
