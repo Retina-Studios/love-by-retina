@@ -7413,6 +7413,7 @@ Section Title
   display: block;
 }
 .gallery-block-seven .inner-box .image-box .image img {
+  aspect-ratio: 430 / 410;
   width: 100%;
   height: 100%;
   -o-object-fit: cover;
