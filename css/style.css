@@ -18402,3 +18402,11 @@ Sidebar
     width: auto;
   }
 }
+
+@media (min-width: 992px) {
+  .couple-image-block-two .image-box .image img {
+    width: 100%;
+    aspect-ratio: 1;
+    object-fit: cover;
+  }
+}
