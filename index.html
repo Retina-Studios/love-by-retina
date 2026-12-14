@@ -2,10 +2,33 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
+<script>
+  // Keep offscreen decorations out of the initial image queue.
+  if ('IntersectionObserver' in window) {
+    const decorations = new IntersectionObserver(entries => {
+      for (const entry of entries) {
+        if (!entry.isIntersecting) continue;
+        entry.target.classList.add('decorations-ready');
+        decorations.unobserve(entry.target);
+      }
+    }, {rootMargin: '650px'});
+    document.documentElement.classList.add('lazy-decorations');
+    document.addEventListener('DOMContentLoaded', () => {
+      document.querySelectorAll('section:not(#home), footer').forEach(el => decorations.observe(el));
+    });
+  }
+</script>
 <script defer src="js/consent.js"></script>
 <title>Love by Retina Studios | Γάμοι, βαπτίσεις, μυστήρια | Φωτογραφία & Βίντεο</title>
 <!-- Stylesheets -->
 <link href="css/bootstrap.min.css" rel="stylesheet">
+<link href="css/fonts.css" rel="stylesheet">
+<link href="css/animate.css" rel="stylesheet">
+<link href="css/owl.css" rel="stylesheet">
+<link href="css/jquery.fancybox.min.css" rel="stylesheet">
+<link href="css/site-icons.css" rel="stylesheet">
+<link href="css/tm-bs-mp.css" rel="stylesheet">
+<link href="css/tm-utility-classes.css" rel="stylesheet">
 <link href="css/style.css" rel="stylesheet">
 <link href="css/consent.css" rel="stylesheet">
 
@@ -62,7 +85,7 @@
     <div class="sticky-header">
       <div class="auto-container">
         <div class="inner-container">
-          <div class="logo"><a href="#home"><img class="brand-logo" src="images/love-retina-symbol-deep-navy.png" alt="Love by Retina Studios"></a></div>
+          <div class="logo"><a href="#home"><img class="brand-logo" loading="lazy" src="images/love-retina-symbol-deep-navy.webp" alt="Love by Retina Studios"></a></div>
           <a class="header-contact" lang="el" href="#contact">Κλείστε ραντεβού</a>
         </div>
       </div>
@@ -75,8 +98,8 @@
       <div class="bg bg-pattern-7"></div>
       <div class="auto-container">
           <div class="content-box">
-              <div class="banner-frame wow fadeIn" data-wow-delay="300ms"></div>
-              <img class="hero-logo wow fadeInUp" data-wow-delay="900ms" src="images/love-retina-ivory-yellow.png" width="1086" height="1448" alt="Love by Retina Studios">
+              <div class="banner-frame"></div>
+              <img class="hero-logo" fetchpriority="high" src="images/love-retina-ivory-yellow.png" width="1086" height="1448" alt="Love by Retina Studios">
           </div>
       </div>
   </section>
@@ -97,7 +120,7 @@
                   <div class="couple-image-block-two col-lg-4 col-md-12 col-sm-12 order-lg-2 wow fadeInUp">
                       <div class="inner-box">
                           <div class="image-box">
-                              <figure class="image"><img src="images/resource/couple3-1.jpg" alt="Η νύφη χαμογελά καθώς χορεύει με τον γαμπρό"></figure>
+                              <figure class="image"><img loading="lazy" decoding="async" width="1659" height="1114" src="images/resource/couple3-1-sm.webp" srcset="images/resource/couple3-1-sm.webp 640w, images/resource/couple3-1.webp 1280w" sizes="(max-width: 991px) 96vw, 430px" alt="Η νύφη χαμογελά καθώς χορεύει με τον γαμπρό"></figure>
                               <div class="icon-leaves-14"></div>
                               <div class="icon-leaves-15"></div>
                           </div>
@@ -156,7 +179,7 @@
         <div class="video-column col-lg-5 wow fadeInUp">
           <div class="inner-column">
             <figure class="image">
-              <img src="images/resource/gallery7-5.jpg" width="1920" height="1621" alt="Οι νεόνυμφοι μπροστά στο κάστρο">
+              <img loading="lazy" decoding="async" width="1920" height="1621" src="images/resource/gallery7-5-sm.webp" srcset="images/resource/gallery7-5-sm.webp 640w, images/resource/gallery7-5.webp 1280w" sizes="(max-width: 991px) 96vw, 520px" alt="Οι νεόνυμφοι μπροστά στο κάστρο">
               <figcaption>Central Park, Νέα Υόρκη</figcaption>
             </figure>
           </div>
@@ -198,7 +221,7 @@
         <div class="team-block-four col-lg-4 wow fadeInUp">
           <div class="inner-box">
             <div class="image-box">
-              <figure class="image overlay-anim"><img src="images/resource/team4-2.jpg" alt=""></figure>
+              <figure class="image overlay-anim"><img loading="lazy" decoding="async" width="990" height="990" src="images/resource/team4-2-sm.webp" srcset="images/resource/team4-2-sm.webp 360w, images/resource/team4-2.webp 720w" sizes="(max-width: 360px) 92vw, 330px" alt=""></figure>
               <div class="icon-leaves-17"></div>
               <div class="icon-leaves-18"></div>
             </div>
@@ -212,7 +235,7 @@
         <div class="team-block-four style-two col-lg-4 wow fadeInUp" data-wow-delay="300ms">
           <div class="inner-box">
             <div class="image-box">
-              <figure class="image overlay-anim"><img src="images/resource/team4-1.jpg" alt=""></figure>
+              <figure class="image overlay-anim"><img loading="lazy" decoding="async" width="990" height="990" src="images/resource/team4-1-sm.webp" srcset="images/resource/team4-1-sm.webp 360w, images/resource/team4-1.webp 720w" sizes="(max-width: 360px) 92vw, 330px" alt=""></figure>
               <div class="icon-leaves-19"></div>
               <div class="icon-leaves-20"></div>
             </div>
@@ -226,7 +249,7 @@
         <div class="team-block-four col-lg-4 wow fadeInUp" data-wow-delay="600ms">
           <div class="inner-box">
             <div class="image-box">
-              <figure class="image overlay-anim"><img src="images/resource/team4-3.jpg" alt=""></figure>
+              <figure class="image overlay-anim"><img loading="lazy" decoding="async" width="990" height="990" src="images/resource/team4-3-sm.webp" srcset="images/resource/team4-3-sm.webp 360w, images/resource/team4-3.webp 720w" sizes="(max-width: 360px) 92vw, 330px" alt=""></figure>
               <div class="icon-leaves-17"></div>
               <div class="icon-leaves-18"></div>
             </div>
@@ -379,7 +402,7 @@
         <div class="gallery-block-seven style-two col-lg-4 col-sm-6">
           <div class="inner-box">
             <div class="image-box">
-              <figure class="image overlay-anim"><a href="images/resource/gallery7-1.webp" class="lightbox-image" data-fancybox="gallery"><img src="images/resource/gallery7-1.webp" alt="Οι νεόνυμφοι αγκαλιασμένοι στον κήπο"></a></figure>
+              <figure class="image overlay-anim"><a href="images/resource/gallery7-1.webp" class="lightbox-image" data-fancybox="gallery"><img loading="lazy" decoding="async" width="1764" height="1265" src="images/resource/gallery7-1-sm.webp" srcset="images/resource/gallery7-1-sm.webp 480w, images/resource/gallery7-1-md.webp 960w" sizes="(max-width: 575px) 95vw, (max-width: 991px) 50vw, (max-width: 1320px) 33vw, 430px" alt="Οι νεόνυμφοι αγκαλιασμένοι στον κήπο"></a></figure>
             </div>
           </div>
         </div>
@@ -387,7 +410,7 @@
         <div class="gallery-block-seven col-lg-4 col-sm-6">
           <div class="inner-box">
             <div class="image-box">
-              <figure class="image overlay-anim"><a href="images/resource/gallery7-2.webp" class="lightbox-image" data-fancybox="gallery"><img src="images/resource/gallery7-2.webp" alt="Η νύφη με την ουρά του νυφικού της"></a></figure>
+              <figure class="image overlay-anim"><a href="images/resource/gallery7-2.webp" class="lightbox-image" data-fancybox="gallery"><img loading="lazy" decoding="async" width="1009" height="1265" src="images/resource/gallery7-2-sm.webp" srcset="images/resource/gallery7-2-sm.webp 480w, images/resource/gallery7-2.webp 1009w" sizes="(max-width: 575px) 95vw, (max-width: 991px) 50vw, (max-width: 1320px) 33vw, 430px" alt="Η νύφη με την ουρά του νυφικού της"></a></figure>
             </div>
           </div>
         </div>
@@ -395,7 +418,7 @@
         <div class="gallery-block-seven style-two col-lg-4 col-sm-6">
           <div class="inner-box">
             <div class="image-box">
-              <figure class="image overlay-anim"><a href="images/resource/gallery7-3.webp" class="lightbox-image" data-fancybox="gallery"><img src="images/resource/gallery7-3.webp" alt="Το ζευγάρι σε τρυφερή στιγμή"></a></figure>
+              <figure class="image overlay-anim"><a href="images/resource/gallery7-3.webp" class="lightbox-image" data-fancybox="gallery"><img loading="lazy" decoding="async" width="843" height="1265" src="images/resource/gallery7-3-sm.webp" srcset="images/resource/gallery7-3-sm.webp 480w, images/resource/gallery7-3.webp 843w" sizes="(max-width: 575px) 95vw, (max-width: 991px) 50vw, (max-width: 1320px) 33vw, 430px" alt="Το ζευγάρι σε τρυφερή στιγμή"></a></figure>
             </div>
           </div>
         </div>
@@ -403,7 +426,7 @@
         <div class="gallery-block-seven col-lg-3 col-sm-6">
           <div class="inner-box">
             <div class="image-box">
-              <figure class="image overlay-anim"><a href="images/resource/gallery7-4.jpg" class="lightbox-image" data-fancybox="gallery"><img src="images/resource/gallery7-4.jpg" style="object-position: center 25%" alt="Η νύφη στην ξύλινη σκάλα"></a></figure>
+              <figure class="image overlay-anim"><a href="images/resource/gallery7-4.webp" class="lightbox-image" data-fancybox="gallery"><img loading="lazy" decoding="async" width="1280" height="1920" src="images/resource/gallery7-4-sm.webp" srcset="images/resource/gallery7-4-sm.webp 480w, images/resource/gallery7-4-md.webp 960w" sizes="(max-width: 575px) 95vw, (max-width: 991px) 50vw, (max-width: 1320px) 33vw, 430px" style="object-position: center 25%" alt="Η νύφη στην ξύλινη σκάλα"></a></figure>
             </div>
           </div>
         </div>
@@ -411,7 +434,7 @@
         <div class="gallery-block-seven col-lg-3 col-sm-6">
           <div class="inner-box">
             <div class="image-box">
-              <figure class="image overlay-anim"><a href="images/resource/newlyweds.jpg" class="lightbox-image" data-fancybox="gallery"><img src="images/resource/newlyweds.jpg" alt="Ασπρόμαυρη φωτογραφία των νεόνυμφων που κοιτάζονται μέσα στο αυτοκίνητο"></a></figure>
+              <figure class="image overlay-anim"><a href="images/resource/newlyweds.webp" class="lightbox-image" data-fancybox="gallery"><img loading="lazy" decoding="async" width="1280" height="1920" src="images/resource/newlyweds-sm.webp" srcset="images/resource/newlyweds-sm.webp 480w, images/resource/newlyweds-md.webp 960w" sizes="(max-width: 575px) 95vw, (max-width: 991px) 50vw, (max-width: 1320px) 33vw, 430px" alt="Ασπρόμαυρη φωτογραφία των νεόνυμφων που κοιτάζονται μέσα στο αυτοκίνητο"></a></figure>
             </div>
           </div>
         </div>
@@ -419,7 +442,7 @@
         <div class="gallery-block-seven col-lg-3 col-sm-6">
           <div class="inner-box">
             <div class="image-box">
-              <figure class="image overlay-anim"><a href="images/resource/gallery7-6.jpg" class="lightbox-image" data-fancybox="gallery"><img src="images/resource/gallery7-6.jpg" alt="Το ζευγάρι με φόντο τον ορίζοντα της πόλης"></a></figure>
+              <figure class="image overlay-anim"><a href="images/resource/gallery7-6.webp" class="lightbox-image" data-fancybox="gallery"><img loading="lazy" decoding="async" width="1920" height="1280" src="images/resource/gallery7-6-sm.webp" srcset="images/resource/gallery7-6-sm.webp 480w, images/resource/gallery7-6-md.webp 960w" sizes="(max-width: 575px) 95vw, (max-width: 991px) 50vw, (max-width: 1320px) 33vw, 430px" alt="Το ζευγάρι με φόντο τον ορίζοντα της πόλης"></a></figure>
             </div>
           </div>
         </div>
@@ -427,7 +450,7 @@
         <div class="gallery-block-seven col-lg-3 col-sm-8 mx-auto">
           <div class="inner-box">
             <div class="image-box">
-              <figure class="image overlay-anim"><a href="images/resource/gallery7-7.jpg" class="lightbox-image" data-fancybox="gallery"><img src="images/resource/gallery7-7.jpg" alt="Η νύφη και ο γαμπρός σε πράσινους καναπέδες μπροστά σε τοίχο από τούβλα"></a></figure>
+              <figure class="image overlay-anim"><a href="images/resource/gallery7-7.webp" class="lightbox-image" data-fancybox="gallery"><img loading="lazy" decoding="async" width="1920" height="1316" src="images/resource/gallery7-7-sm.webp" srcset="images/resource/gallery7-7-sm.webp 480w, images/resource/gallery7-7-md.webp 960w" sizes="(max-width: 575px) 95vw, (max-width: 991px) 50vw, (max-width: 1320px) 33vw, 430px" alt="Η νύφη και ο γαμπρός σε πράσινους καναπέδες μπροστά σε τοίχο από τούβλα"></a></figure>
             </div>
           </div>
         </div>
@@ -472,7 +495,7 @@
               <div class="footer-column col-xl-4 col-lg-4 col-md-4">
                 <div class="footer-widget about-widget">
                   <div class="widget-content">
-                    <div class="logo"><a href="index.html"><img class="brand-logo" src="images/love-retina-symbol-warm-ivory.png" alt="Love by Retina Studios"></a></div>
+                    <div class="logo"><a href="index.html"><img class="brand-logo" loading="lazy" src="images/love-retina-symbol-warm-ivory.webp" alt="Love by Retina Studios"></a></div>
                     <div class="text">Με έδρα τη Δράμα, αφηγούμαστε την ιστορία του γάμου σας μέσα από φωτογραφίες και ταινίες.</div>
                   </div>
                   <br/>
@@ -516,14 +539,11 @@
 <!-- Scroll To Top -->
 <div class="scroll-to-top scroll-to-target" data-target="html"><span class="fa fa-angle-up"></span></div>
 
-<script src="js/jquery.js"></script> 
-<script src="js/popper.min.js"></script>
-<script src="js/bootstrap.min.js"></script>
-<script src="js/jquery.fancybox.js"></script>
-<script src="js/wow.js"></script>
-<script src="js/appear.js"></script>
-<script src="js/owl.js"></script>
-<script src="js/script.js"></script>
+<script defer src="js/jquery.js"></script> 
+<script defer src="js/jquery.fancybox.js"></script>
+<script defer src="js/wow.js"></script>
+<script defer src="js/owl.js"></script>
+<script defer src="js/script.js"></script>
 <script defer src="js/calendar.js"></script>
 </body>
 </html>

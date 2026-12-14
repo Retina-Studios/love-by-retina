@@ -1,0 +1,23 @@
+/*! Font Awesome Pro 6.0.0-alpha3 by @fontawesome - https://fontawesome.com/license (Commercial License) */
+@font-face {
+  font-family: "Site Solid";
+  src: url("../fonts/site-solid-900.woff2") format("woff2");
+  font-weight: 900;
+}
+@font-face {
+  font-family: "Site Brands";
+  src: url("../fonts/site-brands-400.woff2") format("woff2");
+}
+.fa, .fab {
+  display: inline-block;
+  font: 900 1em/1 "Site Solid";
+  -webkit-font-smoothing: antialiased;
+}
+.fab { font-family: "Site Brands"; font-weight: 400; }
+.fa-angle-up::before { content: "\f106"; }
+.fa-envelope::before { content: "\f0e0"; }
+.fa-map-marker-alt::before { content: "\f3c5"; }
+.fa-mobile::before { content: "\f3ce"; }
+.fa-phone::before { content: "\f095"; }
+.fa-facebook-f::before { content: "\f39e"; }
+.fa-instagram::before { content: "\f16d"; }
