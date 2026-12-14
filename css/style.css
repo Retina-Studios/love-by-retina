@@ -18240,3 +18240,24 @@ Sidebar
   background-color: #fff;
   height: 180px;
 }
+
+.logo img.brand-logo {
+  width: auto;
+  height: 76px;
+}
+.main-header .sticky-header .logo img.brand-logo,
+.main-header .mobile-menu .nav-logo img.brand-logo,
+.header-style-four .main-box .nav-outer .top-left .logo img.brand-logo {
+  height: 50px;
+}
+
+.banner-section-four .content-box {
+  display: grid;
+  place-items: center;
+  padding: 0;
+}
+.banner-section-four .hero-logo {
+  position: relative;
+  width: min(100%, 540px);
+  height: auto;
+}
