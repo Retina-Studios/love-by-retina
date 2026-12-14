@@ -18310,3 +18310,78 @@ Sidebar
 .testimonial-section-three .sec-title h2:lang(el) {
   text-transform: none;
 }
+
+#contact {
+  padding: 100px 0 80px;
+  background: #fcf7ee;
+  color: #1b2640;
+}
+.studio-contact {
+  display: grid;
+  /* zcal places the event details beside the calendar at 1060px. */
+  max-width: 1540px;
+  grid-template-columns: minmax(0, 1fr) 1060px;
+  align-items: start;
+  gap: 28px;
+}
+.studio-contact :is(h2, h3) {
+  color: inherit;
+  font: 400 clamp(32px, 4vw, 50px)/1.2 Georgia, serif;
+  text-transform: none;
+  margin-bottom: 24px;
+}
+.studio-contact h3 {
+  font-size: 30px;
+  text-align: center;
+}
+.contact-copy {
+  max-width: 465px;
+  align-self: center;
+}
+.contact-copy p {
+  color: #454d60;
+  font-size: 17px;
+  line-height: 1.8;
+  margin-bottom: 30px;
+}
+.contact-copy address > * {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  padding: 14px 0;
+  border-top: 1px solid #e4dac8;
+  font-size: 17px;
+}
+.contact-copy i {
+  width: 22px;
+  text-align: center;
+  color: #936d35;
+}
+.studio-contact a { color: inherit; }
+.studio-contact a:hover, .calendar-link { text-decoration: underline; }
+.contact-calendar { text-align: center; }
+.zcal-inline-widget iframe { display: block; min-height: 544px; }
+.zcal-inline-widget > div { min-width: 0 !important; }
+.calendar-link { display: inline-block; margin-top: 14px; }
+@media (max-width: 1359px) {
+  .studio-contact {
+    grid-template-columns: minmax(0, 1fr);
+    max-width: 1150px;
+    gap: 36px;
+  }
+  .contact-copy { max-width: none; }
+}
+@media (min-width: 768px) and (max-width: 1359px) {
+  .contact-copy {
+    display: grid;
+    grid-template-columns: 1.3fr 1fr;
+    column-gap: 6%;
+    align-items: center;
+  }
+  .contact-copy address {
+    grid-column: 2;
+    grid-row: 1 / 3;
+    margin: 0;
+  }
+  .contact-copy p { margin-bottom: 0; }
+}

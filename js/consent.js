@@ -68,6 +68,7 @@
     dialog.show();
   }
 
+  dialog.querySelector('a[href="#contact"]').addEventListener('click', () => dialog.close());
   settings.addEventListener('click', showSettings);
   dialog.querySelectorAll('button').forEach(button => {
     button.addEventListener('click', () => {
