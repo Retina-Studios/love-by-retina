@@ -18258,8 +18258,8 @@ Sidebar
 }
 .wedding-packages thead strong {
   display: block;
-  margin-top: 6px;
-  font: 500 clamp(18px, 3vw, 34px)/1.2 var(--title-font);
+  margin-bottom: 6px;
+  font: 500 clamp(16px, 2.4vw, 28px)/1.2 var(--title-font);
   color: #efd398;
 }
 .wedding-packages tbody tr > :nth-child(3) {
@@ -18272,10 +18272,28 @@ Sidebar
   margin: 24px 0 0;
   color: #53596a;
 }
-#package-note a {
+.wedding-packages tfoot a {
+  display: block;
+  padding: 12px 2px;
+  background: #1b2640;
+  color: #fffaf0;
+  font-weight: 600;
+  line-height: 1.45;
+}
+.wedding-packages tfoot a:hover,
+.wedding-packages tfoot a:focus-visible {
+  background: #efd398;
   color: #1b2640;
-  text-decoration: underline;
-  text-underline-offset: 4px;
+}
+@media (max-width: 720px) {
+  .wedding-packages thead span {
+    display: none;
+  }
+  .wedding-packages thead strong {
+    margin: 0;
+    font: inherit;
+    font-weight: 700;
+  }
 }
 @media (max-width: 575px) {
   .wedding-packages :is(th, td) {
