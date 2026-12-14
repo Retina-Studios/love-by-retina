@@ -2,16 +2,12 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-KSFLNNDN"></script>
-<script>
-  window.dataLayer = window.dataLayer || [];
-  function gtag(){dataLayer.push(arguments);}
-  gtag('js', new Date());
-</script>
+<script defer src="js/consent.js"></script>
 <title>Love by Retina Studios | Γάμοι, βαπτίσεις, μυστήρια | Φωτογραφία & Βίντεο</title>
 <!-- Stylesheets -->
 <link href="css/bootstrap.min.css" rel="stylesheet">
 <link href="css/style.css" rel="stylesheet">
+<link href="css/consent.css" rel="stylesheet">
 
 <link rel="icon" href="images/favicon.png" sizes="64x64" type="image/png">
 <link rel="icon" href="images/favicon.svg" type="image/svg+xml">
@@ -21,6 +17,22 @@
 </head>
 
 <body>
+<dialog id="cookie-choice" lang="el" aria-labelledby="cookie-title" aria-describedby="cookie-summary">
+  <h2 id="cookie-title">Η επιλογή σας για τα cookies</h2>
+  <p id="cookie-summary">Με τη συγκατάθεσή σας, χρησιμοποιούμε το Google Analytics για να βλέπουμε πόσοι επισκέπτονται τον ιστότοπο και ποιες σελίδες διαβάζουν. Μπορείτε να συνεχίσετε χωρίς cookies ανάλυσης.</p>
+  <details>
+    <summary>Περισσότερες πληροφορίες</summary>
+    <p>Αν επιλέξετε αποδοχή, το Google Tag Manager ενεργοποιεί το Google Analytics. Η Google λαμβάνει στοιχεία για τη συσκευή σας και τη δραστηριότητά σας στον ιστότοπο. Τα cookies _ga και _ga_* βοηθούν στη διάκριση επισκεπτών και συνεδριών.</p>
+    <p>Η Retina Studios αποθηκεύει την επιλογή σας τοπικά για 180 ημέρες. Μπορείτε να αλλάξετε γνώμη ανά πάσα στιγμή από τις «Ρυθμίσεις cookies» στο κάτω μέρος της σελίδας.</p>
+    <p><a href="https://policies.google.com/technologies/partner-sites?hl=el" target="_blank" rel="noopener noreferrer">Πώς χρησιμοποιεί η Google τα δεδομένα</a> · <a href="mailto:love@retinastudios.gr">Επικοινωνία</a></p>
+  </details>
+  <p id="cookie-status" hidden></p>
+  <div class="cookie-actions">
+    <button type="button" value="denied">Απόρριψη</button>
+    <button type="button" value="granted">Αποδοχή</button>
+  </div>
+</dialog>
+
 
 <div class="page-wrapper">
     
@@ -506,6 +518,7 @@
                     <div class="text">Με έδρα τη Δράμα, αφηγούμαστε την ιστορία του γάμου σας μέσα από φωτογραφίες και ταινίες.</div>
                   </div>
                   <br/>
+                  <button type="button" id="cookie-settings" aria-haspopup="dialog" aria-controls="cookie-choice">Ρυθμίσεις cookies</button>
                   <div class="copyright-text">© 2027 Retina Studios. Με επιφύλαξη κάθε δικαιώματος.</div>
                 </div>
               </div>

@@ -31,7 +31,7 @@ License: copyright commercial
 25. Story Section / Two / Three
 26. Main Footer / Two / Three / Four / Five
 **********************************************/
-@import url("https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700;800&family=Manrope:wght@300;400;500;600;700&family=Great+Vibes&display=swap");
+@import url("fonts.css");
 @import url("animate.css");
 @import url("owl.css");
 @import url("jquery.fancybox.min.css");
