@@ -18364,3 +18364,41 @@ Sidebar
   color: #454d60;
   font: italic 16px/1.5 Georgia, serif;
 }
+
+.header-style-four .main-box .main-menu {
+  justify-content: flex-end;
+  padding-block: 12px;
+}
+.header-style-four .main-box .nav-outer .top-right {
+  gap: 24px;
+}
+.main-header .header-contact {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 46px;
+  padding: 12px clamp(16px, 2vw, 28px);
+  border-radius: 4px;
+  background: #ffd34d;
+  color: #111c34;
+  font: 700 16px/1.35 Manrope, sans-serif;
+  white-space: nowrap;
+}
+.main-header .header-contact:hover {
+  background: #ffdf7e;
+  color: #111c34;
+}
+.main-header .header-contact:focus-visible {
+  outline: 3px solid #fff !important;
+  box-shadow: 0 0 0 5px #1b2640;
+}
+@media (max-width: 1399.98px) {
+  .header-style-four .main-box .nav-outer .top-right .outer-box {
+    display: none;
+  }
+}
+@media (max-width: 991.98px) {
+  .header-style-four .main-box .nav-outer .top-right {
+    width: auto;
+  }
+}
