@@ -18406,3 +18406,16 @@ Sidebar
   :is([class^="icon-flower"], [class^="icon-leav"], .icon-line, .icon-bubbles, .testi3-frame) {
   background-image: none;
 }
+
+.couple-section-three {
+  padding-top: 96px;
+}
+.couple-section-three h1 {
+  margin: 0 auto clamp(56px, 6vw, 90px);
+  padding-inline: 18px;
+  color: #1b2640;
+  text-align: center;
+  text-transform: none;
+  text-wrap: balance;
+  font: 400 clamp(28px, 3vw, 44px)/1.25 Georgia, serif;
+}
