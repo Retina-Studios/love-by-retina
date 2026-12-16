@@ -18419,3 +18419,49 @@ Sidebar
   text-wrap: balance;
   font: 400 clamp(28px, 3vw, 44px)/1.25 Georgia, serif;
 }
+
+/* Keep booking accessible while the external calendar starts up. */
+.calendar-status {
+  max-width: 36ch;
+  margin: 0 auto;
+  font: 600 17px/1.6 Manrope, sans-serif;
+  color: #1b2640;
+  text-wrap: balance;
+}
+.contact-calendar[data-state="loading"] {
+  position: relative;
+  min-height: 600px;
+}
+.contact-calendar[data-state="loading"] .zcal-inline-widget {
+  position: absolute;
+  inset: 60px 0 0;
+  opacity: 0;
+  pointer-events: none;
+}
+.contact-calendar[data-state="loading"] .calendar-status {
+  padding-top: 130px;
+}
+.contact-calendar[data-state="loading"] .calendar-status::before {
+  content: "";
+  display: block;
+  width: 38px;
+  height: 38px;
+  margin: 0 auto 20px;
+  border: 3px solid #e6d7bd;
+  border-top-color: #1b2640;
+  border-radius: 50%;
+  animation: calendar-spin 1s linear infinite;
+}
+@keyframes calendar-spin {
+  to { transform: rotate(360deg); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .contact-calendar[data-state="loading"] .calendar-status::before { animation: none; }
+}
+.contact-calendar[data-state="error"] .zcal-inline-widget,
+.contact-calendar[data-state="slow"] .zcal-inline-widget > a { display: none; }
+.contact-calendar[data-state="slow"] {
+  display: flex;
+  flex-direction: column;
+}
+.contact-calendar[data-state="slow"] .zcal-inline-widget { order: 1; }
